@@ -5,6 +5,7 @@ import {
   getBlogCategoryById,
   getBlogCategories,
   updateBlogCategoryById,
+  uploadJoditImage,
 } from "../../controller/blog/blogCategoryController.js";
 import {
     createBlog,
@@ -26,6 +27,10 @@ const router = express.Router();
 
 // BLOG CATEGORY ROUTES
 router.route("/categories").get(getBlogCategories).post(createBlogCategory); // Create a blog category // Get all blog categories
+
+router.post("/upload-jodit-image", upload.any(), uploadJoditImage);
+
+
 router
   .route("/categories/:id")
   .get(getBlogCategoryById) // Get a blog category by ID
