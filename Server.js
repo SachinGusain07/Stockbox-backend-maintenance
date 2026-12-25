@@ -4,6 +4,7 @@ import express from "express";
 import bodyParser from "body-parser";
 import cors from "cors";
 
+import planRoutes from "./routes/planRoutes.js";
 import connectdb from "./db/database.js"; // Import MongoDB connection logic
 import blogRoute from "./routes/blogsroute.js";
 import cookieParser from "cookie-parser";
@@ -62,6 +63,7 @@ app.use("/api", blogRoute); // review table
 app.use("/api/sec", UserRoute); //login, signup, logout
 app.use("/api/crousal", imgRouter); //hero image
 app.use("/api/pdf", uploadRoutes); //pdf upload
+app.use("/api/plans", planRoutes);
 app.use("/api/jobs", jobRoutes); // job routes
 app.use("/api/Otp", SendOtpToPhNumberRouter); // OTP routes
 app.use("/api/company", iporouter);
