@@ -633,6 +633,11 @@ export const getBlogsByCategory = asyncHandler(async (req, res, next) => {
 
 
 
+const escapeXmlText = (value) => String(value)
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;");
+
 export const getSitemapXml = asyncHandler(async (req, res) => {
   const BASE_URL = "https://www.stockboxtech.com";
 
@@ -695,7 +700,7 @@ export const getSitemapXml = asyncHandler(async (req, res) => {
   // 1. Static URLs
   staticRoutes.forEach((route) => {
     xml += `  <url>\n`;
-    xml += `    <loc>${BASE_URL}${route.url}</loc>\n`;
+    xml += `    <loc>${escapeXmlText(BASE_URL + route.url)}</loc>\n`;
     xml += `    <changefreq>${route.changefreq}</changefreq>\n`;
     xml += `    <priority>${route.priority}</priority>\n`;
     xml += `  </url>\n`;
@@ -708,7 +713,7 @@ export const getSitemapXml = asyncHandler(async (req, res) => {
       const lastMod = new Date(dateVal).toISOString();
 
       xml += `  <url>\n`;
-      xml += `    <loc>${BASE_URL}/blog/${blog.slug}</loc>\n`;
+      xml += `    <loc>${escapeXmlText(BASE_URL + "/blog/" + blog.slug)}</loc>\n`;
       xml += `    <lastmod>${lastMod}</lastmod>\n`;
       xml += `    <changefreq>daily</changefreq>\n`;
       xml += `    <priority>0.9</priority>\n`;
